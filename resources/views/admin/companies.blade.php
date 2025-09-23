@@ -49,13 +49,13 @@
                                                 <td>{{ $company->created_at->format('M d, Y') }}</td>
                                                 <td>
                                                     <a href="{{ route('admin.companies.update', $company->id) }}"
-                                                        class="btn btn-sm btn-warning">تعديل</a>
+                                                        class="btn btn-sm btn-warning">edit</a>
                                                     <form action="{{ route('admin.companies.delete', $company->id) }}" method="POST"
                                                         style="display:inline-block;"
-                                                        onsubmit="return confirm('هل أنت متأكد من حذف الشركة؟');">
+                                                        onsubmit="return confirm('are you sure for delete ');">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="btn btn-sm btn-danger">حذف</button>
+                                                        <button type="submit" class="btn btn-sm btn-danger">delete</button>
                                                     </form>
                                                 </td>
                                             </tr>

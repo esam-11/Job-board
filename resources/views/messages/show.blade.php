@@ -8,7 +8,7 @@
             <div class="col-md-8">
                 <div class="card">
                     <div class="card-header bg-primary text-white">
-                        المحادثة مع {{ $otherUser->name }}
+                        message with {{ $otherUser->name }}
                     </div>
                     <div class="card-body">
                         @if($messages->count() > 0)
@@ -27,15 +27,15 @@
                                 </div>
                             @endforeach
                         @else
-                            <div class="alert alert-info">لا توجد رسائل بعد.</div>
+                            <div class="alert alert-info"> no messages yet</div>
                         @endif
                         <form method="POST" action="{{ route('messages.store', $otherUser->id) }}">
                             @csrf
                             <div class="mb-3">
-                                <label for="message" class="form-label">اكتب رسالة جديدة</label>
+                                <label for="message" class="form-label"> write new message</label>
                                 <textarea name="message" id="message" class="form-control" rows="3" required></textarea>
                             </div>
-                            <button type="submit" class="btn btn-primary">إرسال</button>
+                            <button type="submit" class="btn btn-primary">send</button>
                         </form>
                     </div>
                 </div>

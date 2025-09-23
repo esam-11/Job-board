@@ -38,7 +38,7 @@
                         </div>
                     @endforeach
                 @else
-                    <div class="alert alert-info">لا توجد محادثات بعد.</div>
+                    <div class="alert alert-info">NO  messages </div>
                 @endif
             </div>
         </div>

@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Job Board') - Find Your Dream Job</title>
 
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -127,8 +126,8 @@
         style="background: linear-gradient(90deg, #2563eb 0%, #1e40af 100%); box-shadow: 0 2px 8px rgba(37,99,235,0.15);">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="{{ route('jobs.index') }}">
-                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Logo" width="36" height="36"
-                    class="me-2">
+                {{-- <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Logo" width="36" height="36" --}}
+                    {{-- class="me-2"> --}}
                 <span style="font-weight:900; font-size:1.7rem; letter-spacing:2px; color:#fff;">Wazifaty</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -138,19 +137,19 @@
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
                         <a class="nav-link text-white fw-bold" href="{{ route('jobs.index') }}"><i
-                                class="fas fa-search me-1"></i> الوظائف</a>
+                                class="fas fa-search me-1"></i> Jobs</a>
                     </li>
                     @auth
                         @if(auth()->user()->isEmployer())
                             <li class="nav-item">
                                 <a class="nav-link text-white fw-bold" href="{{ route('jobs.create') }}"><i
-                                        class="fas fa-plus me-1"></i> نشر وظيفة</a>
+                                        class="fas fa-plus me-1"></i>Post Job</a>
                             </li>
                         @endif
                         @if(auth()->user()->isAdmin())
                             <li class="nav-item">
                                 <a class="nav-link text-warning fw-bold" href="{{ route('admin.dashboard') }}"><i
-                                        class="fas fa-crown me-1"></i> لوحة الإدارة</a>
+                                        class="fas fa-crown me-1"></i> Dashboard </a>
                             </li>
                         @endif
                     @endauth
@@ -159,11 +158,11 @@
                     @guest
                         <li class="nav-item">
                             <a class="nav-link text-white" href="{{ route('login') }}"><i
-                                    class="fas fa-sign-in-alt me-1"></i> دخول</a>
+                                    class="fas fa-sign-in-alt me-1"></i> Login</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-white" href="{{ route('register') }}"><i
-                                    class="fas fa-user-plus me-1"></i> تسجيل</a>
+                                    class="fas fa-user-plus me-1"></i> Register</a>
                         </li>
                     @else
                         <li class="nav-item dropdown">
@@ -173,20 +172,20 @@
                             </a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="{{ route('dashboard') }}"><i
-                                            class="fas fa-tachometer-alt me-1"></i> لوحة التحكم</a></li>
+                                            class="fas fa-tachometer-alt me-1"></i> Dashboard </a></li>
                                 @if(auth()->user()->isCandidate())
                                     <li><a class="dropdown-item" href="{{ route('applications.index') }}"><i
-                                                class="fas fa-file-alt me-1"></i> طلباتي</a></li>
+                                                class="fas fa-file-alt me-1"></i> Applications</a></li>
                                 @endif
                                 <li><a class="dropdown-item" href="{{ route('messages.index') }}"><i
-                                            class="fas fa-envelope me-1"></i> الرسائل</a></li>
+                                            class="fas fa-envelope me-1"></i>Messages</a></li>
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
                                 <li>
                                     <a class="dropdown-item" href="{{ route('logout') }}"
                                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                        <i class="fas fa-sign-out-alt me-1"></i> خروج
+                                        <i class="fas fa-sign-out-alt me-1"></i> Logout
                                     </a>
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                         @csrf
@@ -227,24 +226,24 @@
             <div class="row align-items-center">
                 <div class="col-md-4 mb-3 mb-md-0 text-center text-md-start">
                     <h4 class="fw-bold mb-2 d-flex align-items-center">
-                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Logo" width="38"
+                        {{-- <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Logo" width="38"
                             height="38" class="me-2"
-                            style="filter: drop-shadow(0 2px 8px rgba(37,99,235,0.25)); border-radius: 12px; background: #fff; padding: 3px;">
+                            style="filter: drop-shadow(0 2px 8px rgba(37,99,235,0.25)); border-radius: 12px; background: #fff; padding: 3px;"> --}}
                         <span style="letter-spacing:2px; font-size:1.5rem; font-weight:900; color:#fff;">Wazifaty</span>
                     </h4>
-                    <p class="mb-0" style="opacity:0.85;">منصة الوظائف الذكية للباحثين عن عمل وأصحاب الشركات.</p>
+                    <p class="mb-0" style="opacity:0.85;">Smart job platform for job seekers and employers.</p>
                 </div>
                 <div class="col-md-4 mb-3 mb-md-0 text-center">
-                    <h6 class="fw-bold mb-3">روابط سريعة</h6>
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
                     <a href="{{ route('jobs.index') }}" class="btn btn-outline-light btn-sm rounded-pill mx-1 mb-2"><i
-                            class="fas fa-search me-1"></i> تصفح الوظائف</a>
+                            class="fas fa-search me-1"></i> Browse Jobs</a>
                     <a href="{{ route('jobs.create') }}" class="btn btn-outline-light btn-sm rounded-pill mx-1 mb-2"><i
-                            class="fas fa-plus me-1"></i> نشر وظيفة</a>
+                            class="fas fa-plus me-1"></i> Post a Job</a>
                     <a href="#" class="btn btn-outline-light btn-sm rounded-pill mx-1 mb-2"><i
-                            class="fas fa-info-circle me-1"></i> من نحن</a>
+                            class="fas fa-info-circle me-1"></i> About Us</a>
                 </div>
                 <div class="col-md-4 text-center text-md-end">
-                    <h6 class="fw-bold mb-3">تواصل معنا</h6>
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
                     <a href="mailto:contact@jobboard.com" class="text-white text-decoration-none d-block mb-2"><i
                             class="fas fa-envelope me-2"></i>esamtaman11@gmail.com</a>
                     <a href="tel:+15551234567" class="text-white text-decoration-none d-block mb-2"><i
@@ -260,7 +259,7 @@
             </div>
             <hr class="my-4" style="border-color:rgba(255,255,255,0.2);">
             <div class="text-center" style="opacity:0.8;">
-                <small>&copy; 2026 Wazifaty. جميع الحقوق محفوظة.</small>
+                <small>&copy; 2026 Wazifaty. All rights reserved.</small>
             </div>
         </div>
         <svg viewBox="0 0 1440 120" style="position:absolute;bottom:0;left:0;width:100%;height:60px;"

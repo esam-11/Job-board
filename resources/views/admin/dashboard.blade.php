@@ -52,9 +52,8 @@
                 <div class="card text-center shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title"><i class="fas fa-users fa-lg text-primary"></i></h5>
-                        <p class="card-text">المستخدمين</p>
-                        <a href="{{ route('admin.users') }}" class="btn btn-outline-primary btn-sm">عرض وتعديل
-                            المستخدمين</a>
+                        <p class="card-text">Users</p>
+                        <a href="{{ route('admin.users') }}" class="btn btn-outline-primary btn-sm">View & Manage Users</a>
                     </div>
                 </div>
             </div>
@@ -62,9 +61,8 @@
                 <div class="card text-center shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title"><i class="fas fa-building fa-lg text-success"></i></h5>
-                        <p class="card-text">الشركات</p>
-                        <a href="{{ route('admin.companies') }}" class="btn btn-outline-success btn-sm">عرض وتعديل
-                            الشركات</a>
+                        <p class="card-text">Companies</p>
+                        <a href="{{ route('admin.companies') }}" class="btn btn-outline-success btn-sm">View & Manage Companies</a>
                     </div>
                 </div>
             </div>

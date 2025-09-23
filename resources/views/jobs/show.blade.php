@@ -28,7 +28,7 @@
                     </div>
 
                     <div class="mb-4">
-                        <h5>وصف الوظيفة</h5>
+                        <h5>Job Description</h5>
                         <div class="border rounded p-3 bg-light">
                             {!! nl2br(e($job->description)) !!}
                         </div>
@@ -36,7 +36,7 @@
 
                     @if($job->requirements)
                     <div class="mb-4">
-                        <h5>المتطلبات</h5>
+                        <h5>Requirements</h5>
                         <div class="border rounded p-3 bg-light">
                             {!! nl2br(e($job->requirements)) !!}
                         </div>
@@ -45,7 +45,7 @@
 
                     @if($job->benefits)
                     <div class="mb-4">
-                        <h5>المزايا</h5>
+                        <h5>Benefits</h5>
                         <div class="border rounded p-3 bg-light">
                             {!! nl2br(e($job->benefits)) !!}
                         </div>
@@ -58,7 +58,7 @@
         <div class="col-lg-4">
             <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title">التقديم على الوظيفة</h5>
+                    <h5 class="card-title">Apply for Job</h5>
 
                     @auth
                         @if(auth()->user()->isCandidate())
@@ -66,35 +66,35 @@
                             @csrf
 
                             <div class="mb-3">
-                                <label for="contact_email" class="form-label">البريد الإلكتروني *</label>
+                                <label for="contact_email" class="form-label">Email *</label>
                                 <input type="email" name="contact_email" class="form-control"
                                        value="{{ auth()->user()->email }}" required>
                             </div>
 
                             <div class="mb-3">
-                                <label for="cover_letter" class="form-label">خطاب التقديم</label>
+                                <label for="cover_letter" class="form-label">Cover Letter</label>
                                 <textarea name="cover_letter" class="form-control" rows="4"
-                                          placeholder="اكتب خطاب التقديم هنا..."></textarea>
+                                          placeholder="Write your cover letter here..."></textarea>
                             </div>
 
                             <div class="mb-3">
-                                <label for="resume" class="form-label">السيرة الذاتية</label>
+                                <label for="resume" class="form-label">Resume</label>
                                 <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
-                                <small class="text-muted">PDF, DOC, أو DOCX (الحد الأقصى 2MB)</small>
+                                <small class="text-muted">PDF, DOC, or DOCX (max 2MB)</small>
                             </div>
 
                             <button type="submit" class="btn btn-primary w-100">
-                                <i class="fas fa-paper-plane me-2"></i>تقديم الطلب
+                                <i class="fas fa-paper-plane me-2"></i>Submit Application
                             </button>
                         </form>
                         @else
-                        <p class="text-muted">هذه الوظيفة متاحة للمتقدمين فقط.</p>
+                        <p class="text-muted">This job is available for candidates only.</p>
                         @endif
                     @else
                     <div class="text-center">
-                        <p class="text-muted">يجب تسجيل الدخول للتقديم على هذه الوظيفة.</p>
+                        <p class="text-muted">You must be logged in to apply for this job.</p>
                         <a href="{{ route('login') }}" class="btn btn-primary">
-                            <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
                         </a>
                     </div>
                     @endauth
